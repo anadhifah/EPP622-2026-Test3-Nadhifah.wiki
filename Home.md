@@ -1,20 +1,44 @@
-Getting started
+Name: Ainun Nadhifah 
 
-/lustre/isaac24/proj/UTK0505/username
+Server: Isaac
+
+Repository URL: 
+
+## Setup
+
+Log in to sphinx 
+```bash
+ssh <username>@login1.isaac.utk.edu
+```
+Navigate to project directory
+```bash
+cd /lustre/isaac24/proj/UTK0505/username
+```
+Create a folder to hold test 3 and work on this directory
+```bash
 mkdir test3
 cd test3
-make a new directory to place the trimmed file of Cher Brave
+```
+
+Make a new directory to place the trimmed file of Cher Brave
+```bash
 mkdir 01_fastplong
-cd 01_fastplong
-link the trimmed file from lab results
+cd 01_fastplong 
+#since we need to start from the already-trimmed reads from the lab, link the trimmed file from lab results
+#we just need to link the Cher Brave file  
 ln -s ../../module3/01_fastplong/CherBrave3.trimmed.fq.gz .
-make a new directory for minimap2
+```
+
+Make a new directory for minimap2
+```bash
 cd ..
 mkdir 02_minimap2
 cd 02_minimap2
-make minimap.sqh
-
+```
+Create the script 'minimap.sqh' to work in slurm 
+```bash
 nano minimap.sqh
+
 #!/bin/bash
 #SBATCH --job-name minimap2
 #SBATCH --nodes=1
@@ -32,7 +56,7 @@ eval "$(conda shell.bash hook)"
 conda activate svs
 
 # Run minimap2 on two sequence sets
-for FASTQ in /lustre/isaac24/proj/UTK0505/anadhif1/test3/01_fastplong/*trimmed.fq.gz
+for FASTQ in /lustre/isaac24/proj/UTK0505/username/test3/01_fastplong/*trimmed.fq.gz
 do
 
   # The */ matches any text ending with a forward slash.
@@ -54,16 +78,25 @@ do
   samtools stats $SAMPLE.bam > $SAMPLE.stats.txt
   samtools coverage $SAMPLE.bam > $SAMPLE.coverage.txt
 done
+```
 
-run slurm minimap2.sqh
+Run slurm minimap2.sqh
+```bash
 sbatch minimap2.sqh
-
-make a new directory for cutesv
+```
+### Path to the stats file from the resulting BAM
+```
+/lustre/isaac24/proj/UTK0505/anadhif1/test3/02_minimap2/CherBrave3.stats.txt
+```
+After finishing stem in minimap2, Make a new directory for CuteSV
+```bash
 cd ..
 mkdir 03_cutesv
 cd 03_cutesv
+```
 
-make cutesv.sqh
+Create the script 'cutesv.sqh' to work in slurm 
+```bash
 nano cutesv.sqh
 
 #!/bin/bash
@@ -82,7 +115,7 @@ eval "$(conda shell.bash hook)"
 conda activate svs
 
 # Run cutesv on two sequence sets
-for BAM in /lustre/isaac24/proj/UTK0505/anadhif1/test3/02_minimap2/*bam
+for BAM in /lustre/isaac24/proj/UTK0505/username/test3/02_minimap2/*bam
 do
  # The */ matches any text ending with a forward slash.
   SAMPLE="${BAM##*/}"
@@ -105,10 +138,17 @@ do
   --threads 8
 
 done
+```
+
+### Path to the stats file from the resulting BAM
+```
+/lustre/isaac24/proj/UTK0505/anadhif1/test3/02_cutesv/CherBrave3.vcf.stats.txt
+```
 
 SURVIVOR stats CherBrave3.vcf -1 -1 -1 CherBrave3.vcf.stats.txt
-Tot     DEL     DUP     INS     INV     TRA
-77886   41156   174     33394   334     2828
+Sequence       Tot     DEL     DUP     INS     INV     TRA
+Chr 9          30095   15608   529     13754   204     0
+Whole genome   77886   41156   174     33394   334     2828
 
 grep -c '0/0' *vcf 
 3476
