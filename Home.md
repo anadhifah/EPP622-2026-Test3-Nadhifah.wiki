@@ -149,6 +149,12 @@ done
 SURVIVOR stats CherBrave3.vcf -1 -1 -1 CherBrave3.vcf.stats.txt
 ```
 Table
+| Sample | Reads before | Reads after | Mean length before | Mean length after |
+| --- | --- | --- | --- | --- |
+| A | 1609300 | 1609300 | 300 | 300 |
+| B | 321860 | 321860 | 300 | 300 |
+| C | 1609300 | 1577258 | 300 | 251.7 |
+| D | 1609300 | 1609300 | 300 | 300 |
 
 |Sequence | Tot | DEL | DUP | INS | INV| TRA |
 | --- | --- | --- | --- | --- |
