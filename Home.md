@@ -149,6 +149,7 @@ done
 SURVIVOR stats CherBrave3.vcf -1 -1 -1 CherBrave3.vcf.stats.txt
 ```
 Table
+
 |Sequence | Tot | DEL | DUP | INS | INV| TRA |
 | --- | --- | --- | --- | --- |
 |Chr 9 | 30095 | 15608 | 529 | 13754 | 204 | 0 |
