@@ -148,13 +148,31 @@ done
 ```
 SURVIVOR stats CherBrave3.vcf -1 -1 -1 CherBrave3.vcf.stats.txt
 ```
-Table
+
+Summary of SV 
 
 | Sequence | Tot | DEL | DUP | INS | INV| TRA |
 | --- | --- | --- | --- | --- | --- | --- | 
 | Chr 9 | 30095 | 15608 | 529 | 13754 | 204 | 0 |
 | Whole genome | 77886 | 41156 | 174 | 33394 | 334 | 2828 |
+
+### Reflection 1
+Compare your minimap2 mapping stats from the lab (chromosome 9 only) against the whole-genome run. Which stats are red flags now that you have something to compare them to? Cite the actual numbers.
+
+| Parameter | Chromosome 9 only | Whole genome |
+| --- | --- | --- |  
+| Reads unmapped | 225603 | 2030 |
+| Reads MQ0 | 10973 | 2101 |
+| Non-primary alignments | 6204293 | 1255712 |
+| Supplementary alignments | 4331364 | 734111 |
+| Bases mapped | 29656007719 | 32277981506 |
+| Bases mapped (cigar) | 17978443922 | 32277981506 |
+| Mismatches | 2221073767   | 1577390090 |
+| Error rate | 1.235409e-01 | 4.921524e-02 |
+
 ### Reflection 2
+How many SV calls on chromosome 9 did we get in lab, and how many do you get on chromosome 9 when you map to the whole genome? Break the comparison down by SV type. How do you interpret the change?
+
 Stats VCF stats against Chromosome 9
 | Len | Del | Dup | Inv | INS | TRA | UNK |
 | --- | --- | --- | --- | --- | --- | --- | 
@@ -173,18 +191,8 @@ Stats VCF stats against whole genome
 | 1000-10000bp | 5589 | 79 | 97 | 3731 | 0 | 0 |
 | 10000+bp | 1779 | 87 | 134 | 144 | 0 | 0 |
 
-
-grep -c '0/0' *vcf 
-3476
-
-grep -c '0/1' *vcf
-40406
-
-grep -c '1/1' *vcf
-33989
-
-grep '1/1' CherBrave3.vcf | head -n 1000 | tail -n 10
-
+### Reflection 3
+This result is surprising. We normally map long reads to a complete reference, but can you think of a situation where you would only have a partial reference? Would this level of mismapping lead you to an incorrect conclusion in that situation? There is no single right answer — give a well-reasoned perspective.
 
 
 
