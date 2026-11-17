@@ -145,8 +145,12 @@ done
 /lustre/isaac24/proj/UTK0505/anadhif1/test3/02_cutesv/CherBrave3.vcf.stats.txt
 ```
 
+```
 SURVIVOR stats CherBrave3.vcf -1 -1 -1 CherBrave3.vcf.stats.txt
+```
+Table
 |Sequence | Tot | DEL | DUP | INS | INV| TRA |
+| --- | --- | --- | --- | --- |
 |Chr 9 | 30095 | 15608 | 529 | 13754 | 204 | 0 |
 |Whole genome | 77886 | 41156 | 174 | 33394 | 334 | 2828 |
 
