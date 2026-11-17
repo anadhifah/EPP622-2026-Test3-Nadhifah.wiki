@@ -37,7 +37,7 @@ cd 02_minimap2
 ```
 Create the script 'minimap.sqh' to work in slurm 
 ```bash
-nano minimap.sqh
+nano minimap.qsh
 
 #!/bin/bash
 #SBATCH --job-name minimap2
@@ -80,9 +80,9 @@ do
 done
 ```
 
-Run slurm minimap2.sqh
+Run slurm minimap2.qsh
 ```bash
-sbatch minimap2.sqh
+sbatch minimap2.qsh
 ```
 ### Path to the stats file from the resulting BAM
 ```
@@ -95,9 +95,9 @@ mkdir 03_cutesv
 cd 03_cutesv
 ```
 
-Create the script 'cutesv.sqh' to work in slurm 
+Create the script 'cutesv.qsh' to work in slurm 
 ```bash
-nano cutesv.sqh
+nano cutesv.qsh
 
 #!/bin/bash
 #SBATCH --job-name cutesv
@@ -149,16 +149,9 @@ done
 SURVIVOR stats CherBrave3.vcf -1 -1 -1 CherBrave3.vcf.stats.txt
 ```
 
-Summary of SV 
-
-| Sequence | Tot | DEL | DUP | INS | INV| TRA |
-| --- | --- | --- | --- | --- | --- | --- | 
-| Chr 9 | 30095 | 15608 | 529 | 13754 | 204 | 0 |
-| Whole genome | 77886 | 41156 | 174 | 33394 | 334 | 2828 |
-
 ### Reflection 1
 Compare your minimap2 mapping stats from the lab (chromosome 9 only) against the whole-genome run. Which stats are red flags now that you have something to compare them to? Cite the actual numbers.
-
+Table 1. Statistics comparison
 | Parameter | Chromosome 9 only | Whole genome |
 | --- | --- | --- |  
 | Reads unmapped | 225603 | 2030 |
@@ -170,10 +163,18 @@ Compare your minimap2 mapping stats from the lab (chromosome 9 only) against the
 | Mismatches | 2221073767   | 1577390090 |
 | Error rate | 1.235409e-01 | 4.921524e-02 |
 
+Based on the table above, mapping against the whole genome gives overall better results compare to against the chromosome 9-only. In general, it reduces unmapped reads, non-primary alignments, supplementary alignments, mismatches, and error rates. Meanwhile, the number of mapped bases increases from 29656007719 to 32277981506. Additionally, the number of mismatches decreased from 2221073767 to 1577390090. These results suggest that the whole-genome reference provides more reliable results, making it a more suitable reference for downstream analyses.
+
 ### Reflection 2
 How many SV calls on chromosome 9 did we get in lab, and how many do you get on chromosome 9 when you map to the whole genome? Break the comparison down by SV type. How do you interpret the change?
 
-General stats VCF stats against Chromosome 9
+Table 2. Summary of SV 
+| Sequence | Tot | DEL | DUP | INS | INV | TRA |
+| --- | --- | --- | --- | --- | --- | --- | 
+| Chr 9 | 30095 | 15608 | 529 | 13754 | 204 | 0 |
+| Whole genome | 77886 | 41156 | 174 | 33394 | 334 | 2828 |
+
+Table 3. General stats VCF stats against Chromosome 9
 | Len | Del | Dup | Inv | INS | TRA | UNK |
 | --- | --- | --- | --- | --- | --- | --- | 
 | 0-50bp | 3892    | 0 | 3 | 3836 | 0 | 0 |
@@ -182,7 +183,7 @@ General stats VCF stats against Chromosome 9
 | 1000-10000bp | 2411 | 338 | 73 | 2712 | 0 | 0 |
 | 10000+bp | 666 | 87 | 67 | 61 | 0 | 0 |
 
-General stats VCF stats against whole genome
+Table 4. General stats VCF stats against whole genome
 | Len | Del | Dup | Inv | INS | TRA | UNK
 | --- | --- | --- | --- | --- | --- | --- | 
 | 0-50bp | 14986 | 0 | 0 | 12933 | 2828 | 0 |
@@ -191,11 +192,16 @@ General stats VCF stats against whole genome
 | 1000-10000bp | 5589 | 79 | 97 | 3731 | 0 | 0 |
 | 10000+bp | 1779 | 87 | 134 | 144 | 0 | 0 |
 
+Table 5. Comparison between SV of Chromosome 9 from different mapping reference
+
 | Chr   |  DEL   |  DUP    | INV   |  INS  |   TRA |
 | --- | --- | --- | --- | --- | --- | 
 | Only AppSpring_1.0.0_Hap1_Chr09 | 15608 | 529 | 204 | 13754 | 0 |
 | Whole AppSpring_1.0.0_Hap1_Chr09 | 3349 | 13 | 19 | 2573 | 84 |
 
+Based on the table 5, there are significant differences of SV called from Chromosome 9 only and from the whole genome. This suggests that mapping against chromosome 9 only can generate the false-positive SV calls. When reads are mapped against the whole genome, sequences from other chromosomes have alternative alignment locations. This can reduce the incorrect SV identification on chromosome 9. 
+
+ 
 This result is surprising. We normally map long reads to a complete reference, but can you think of a situation where you would only have a partial reference? Would this level of mismapping lead you to an incorrect conclusion in that situation? There is no single right answer — give a well-reasoned perspective.
 
 
