@@ -173,7 +173,7 @@ Compare your minimap2 mapping stats from the lab (chromosome 9 only) against the
 ### Reflection 2
 How many SV calls on chromosome 9 did we get in lab, and how many do you get on chromosome 9 when you map to the whole genome? Break the comparison down by SV type. How do you interpret the change?
 
-Stats VCF stats against Chromosome 9
+General stats VCF stats against Chromosome 9
 | Len | Del | Dup | Inv | INS | TRA | UNK |
 | --- | --- | --- | --- | --- | --- | --- | 
 | 0-50bp | 3892    | 0 | 3 | 3836 | 0 | 0 |
@@ -182,7 +182,7 @@ Stats VCF stats against Chromosome 9
 | 1000-10000bp | 2411 | 338 | 73 | 2712 | 0 | 0 |
 | 10000+bp | 666 | 87 | 67 | 61 | 0 | 0 |
 
-Stats VCF stats against whole genome
+General stats VCF stats against whole genome
 | Len | Del | Dup | Inv | INS | TRA | UNK
 | --- | --- | --- | --- | --- | --- | --- | 
 | 0-50bp | 14986 | 0 | 0 | 12933 | 2828 | 0 |
@@ -191,7 +191,11 @@ Stats VCF stats against whole genome
 | 1000-10000bp | 5589 | 79 | 97 | 3731 | 0 | 0 |
 | 10000+bp | 1779 | 87 | 134 | 144 | 0 | 0 |
 
-### Reflection 3
+| Chr   |  DEL   |  DUP    | INV   |  INS  |   TRA |
+| --- | --- | --- | --- | --- | --- | 
+| Only AppSpring_1.0.0_Hap1_Chr09 | 15608 | 529 | 204 | 13754 | 0 |
+| Whole AppSpring_1.0.0_Hap1_Chr09 | 3349 | 13 | 19 | 2573 | 84 |
+
 This result is surprising. We normally map long reads to a complete reference, but can you think of a situation where you would only have a partial reference? Would this level of mismapping lead you to an incorrect conclusion in that situation? There is no single right answer — give a well-reasoned perspective.
 
 
