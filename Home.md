@@ -154,6 +154,15 @@ Table
 | --- | --- | --- | --- | --- | --- | --- | 
 | Chr 9 | 30095 | 15608 | 529 | 13754 | 204 | 0 |
 | Whole genome | 77886 | 41156 | 174 | 33394 | 334 | 2828 |
+### Reflection 2
+Stats VCF stats against Chromosome 9
+| Len | Del | Dup     Inv     INS     TRA     UNK |
+| --- | --- | --- | --- | --- | --- | --- | 
+| 0-50bp | 3892    | 0 | 3 | 3836 | 0 | 0 |
+| 50-100bp | 3110 | 0 | 4 | 3030 | 0 | 0 |
+| 100-1000bp | 5529 | 104 | 57 | 4115 | 0 | 0 |
+| 1000-10000bp | 2411 | 338 | 73 | 2712 | 0 | 0 |
+| 10000+bp | 666 | 87 | 67 | 61 | 0 | 0 |
 
 Stats VCF stats against whole genome
 | Len | Del | Dup | Inv | INS | TRA | UNK
