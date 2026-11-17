@@ -142,7 +142,7 @@ done
 
 ### Path to the stats file from the resulting BAM
 ```
-/lustre/isaac24/proj/UTK0505/anadhif1/test3/02_cutesv/CherBrave3.vcf.stats.txt
+/lustre/isaac24/proj/UTK0505/anadhif1/test3/03_cutesv/CherBrave3.vcf.stats.txt
 ```
 
 ```
@@ -154,6 +154,16 @@ Table
 | --- | --- | --- | --- | --- | --- | --- | 
 | Chr 9 | 30095 | 15608 | 529 | 13754 | 204 | 0 |
 | Whole genome | 77886 | 41156 | 174 | 33394 | 334 | 2828 |
+
+Stats VCF stats against whole genome
+| Len | Del | Dup | Inv | INS | TRA | UNK
+| --- | --- | --- | --- | --- | --- | --- | 
+| 0-50bp | 14986 | 0 | 0 | 12933 | 2828 | 0 |
+| 50-100bp | 9232 | 0 | 0 | 8181 | 0 | 0 |
+| 100-1000bp | 9570 | 8 | 103 | 8405 | 0 | 0 |
+| 1000-10000bp | 5589 | 79 | 97 | 3731 | 0 | 0 |
+| 10000+bp | 1779 | 87 | 134 | 144 | 0 | 0 |
+
 
 grep -c '0/0' *vcf 
 3476
