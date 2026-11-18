@@ -8,11 +8,11 @@ Repository URL:
 
 Log in to sphinx 
 ```bash
-ssh <username>@login1.isaac.utk.edu
+ssh anadhif1@login1.isaac.utk.edu
 ```
 Navigate to project directory
 ```bash
-cd /lustre/isaac24/proj/UTK0505/username
+cd /lustre/isaac24/proj/UTK0505/anadhif1
 ```
 Create a folder to hold test 3 and work on this directory
 ```bash
@@ -49,14 +49,14 @@ nano minimap.qsh
 #SBATCH --time=08:00:00
 #SBATCH --mem=60G
 #SBATCH --mail-type=BEGIN,END,FAIL
-#SBATCH --mail-user=username@vols.utk.edu
+#SBATCH --mail-user=anadhif1@vols.utk.edu
 
 # Activate the conda environment
 eval "$(conda shell.bash hook)"
 conda activate svs
 
 # Run minimap2 on two sequence sets
-for FASTQ in /lustre/isaac24/proj/UTK0505/username/test3/01_fastplong/*trimmed.fq.gz
+for FASTQ in /lustre/isaac24/proj/UTK0505/anadhif1/test3/01_fastplong/*trimmed.fq.gz
 do
 
   # The */ matches any text ending with a forward slash.
@@ -88,6 +88,7 @@ sbatch minimap2.qsh
 ```
 /lustre/isaac24/proj/UTK0505/anadhif1/test3/02_minimap2/CherBrave3.stats.txt
 ```
+
 After finishing stem in minimap2, Make a new directory for CuteSV
 ```bash
 cd ..
@@ -140,12 +141,13 @@ do
 done
 ```
 
-### Path to the stats file from the resulting BAM
+### Path to the stats file from the resulting VCF
 ```
 /lustre/isaac24/proj/UTK0505/anadhif1/test3/03_cutesv/CherBrave3.vcf.stats.txt
 ```
 
-```
+Get the stats from SURVIVOR
+```bash
 SURVIVOR stats CherBrave3.vcf -1 -1 -1 CherBrave3.vcf.stats.txt
 ```
 
@@ -201,8 +203,10 @@ Table 5. Comparison between SV of Chromosome 9 from different mapping reference
 
 Based on the table 5, there are significant differences of SV called from Chromosome 9 only and from the whole genome. This suggests that mapping against chromosome 9 only can generate the false-positive SV calls. When reads are mapped against the whole genome, sequences from other chromosomes have alternative alignment locations. This can reduce the incorrect SV identification on chromosome 9. 
 
- 
+### Reflection 3
 This result is surprising. We normally map long reads to a complete reference, but can you think of a situation where you would only have a partial reference? Would this level of mismapping lead you to an incorrect conclusion in that situation? There is no single right answer — give a well-reasoned perspective.
+
+When there is only partial reference available, it does not always lead to the incorrect conclusion. In my opinion, partial reference is better than nothing available especially when we do not have any prior knowledge. At least, we still can get the results even though potentially contain bias. In this case, the most important thing is that we need to be careful to interpret the results so it does not lead to the overclaiming conclusion. It is better to always mention that further study is needed to improve the better results.
 
 
 
