@@ -2,7 +2,7 @@ Name: Ainun Nadhifah
 
 Server: Isaac
 
-Repository URL: 
+Repository URL: https://github.com/anadhifah/EPP622-2026-Test3-Nadhifah/wiki
 
 ## Setup
 
